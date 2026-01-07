@@ -35,22 +35,6 @@ app.get("/books", async (req, res) => {
 });
 
 
-app.get("/books/:title", async (req, res) => {
-  try {
-    const book = await Book.findOne({ title: req.params.title });
-    console.log(book)
-
-    if (!book) {
-      return res.status(404).json({ error: "Book not found" });
-    }
-
-    res.json(book);
-  } catch (error) {
-    res.status(500).json({ error: "Error fetching book" });
-  }
-});
-
-
 app.get("/books/author/:author", async (req, res) => {
   try {
     const books = await Book.find({ author: req.params.author });
@@ -79,6 +63,21 @@ app.get("/books/year/:year", async (req, res) => {
     res.json(books);
   } catch (error) {
     res.status(500).json({ error: "Error fetching books by year" });
+  }
+});
+
+app.get("/books/:title", async (req, res) => {
+  try {
+    const book = await Book.findOne({ title: req.params.title });
+    console.log(book)
+
+    if (!book) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    res.json(book);
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching book" });
   }
 });
 
