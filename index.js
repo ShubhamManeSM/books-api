@@ -5,8 +5,13 @@ require("dotenv").config();
 const { initializeDatabase } = require("./db/db.connect");
 const Book = require("./models/book.models");
 
+const corsOption = {
+  origin: "*",
+  credentials: true
+}
+
 app.use(express.json());
-app.use(cors())
+app.use(cors(corsOption))
 initializeDatabase();
 
 app.post("/books", async (req, res) => {
@@ -33,6 +38,7 @@ app.get("/books", async (req, res) => {
 app.get("/books/:title", async (req, res) => {
   try {
     const book = await Book.findOne({ title: req.params.title });
+    console.log(book)
 
     if (!book) {
       return res.status(404).json({ error: "Book not found" });
